@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Commands सीखें: MS-DOS, Windows CMD और Linux</title>
+<meta name="claude:search" content="Hindi beginner guide to command line: Windows CMD, MS-DOS and Linux commands side by side. Each topic has a simple explanation, a real-life analogy, terminal screenshots and diagrams for folders, paths and pipes. Works like a tutorial or cheat sheet.">
+<style>
+:root{--bg:#f1f5f3;--card:#fff;--ink:#16211d;--muted:#55645e;--line:#d5dfda;--green:#0b7a62;--soft:#e4f3ee;--amber:#9a5b00;--amberbg:#fff4de;--red:#b42318;--redbg:#fdecea;--term:#0d1714;--termink:#d7efe6;--prompt:#f2b134;--out:#8fb5a8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1513;--card:#16201d;--ink:#e6f1ec;--muted:#98aaa3;--line:#2a3a35;--green:#4fd1b0;--soft:#17332c;--amber:#f2b134;--amberbg:#2e2410;--red:#ff8a80;--redbg:#341a18;--term:#070c0b}}
+:root[data-theme="dark"]{--bg:#0e1513;--card:#16201d;--ink:#e6f1ec;--muted:#98aaa3;--line:#2a3a35;--green:#4fd1b0;--soft:#17332c;--amber:#f2b134;--amberbg:#2e2410;--red:#ff8a80;--redbg:#341a18;--term:#070c0b}
+*{box-sizing:border-box}
+html{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans Devanagari","Nirmala UI",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:auto;padding:20px 16px 60px}
+h1{font-size:2rem;line-height:1.3;margin:10px 0 8px}
+h2{font-size:1.45rem;line-height:1.35;margin:0 0 10px}
+h3{font-size:1.05rem;margin:18px 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 20px;margin:18px 0}
+code{font-family:ui-monospace,Consolas,monospace;background:var(--soft);color:var(--green);padding:1px 6px;border-radius:4px;font-size:.92em}
+.lead{color:var(--muted);font-size:1.1rem}
+.easy{background:var(--soft);border-left:5px solid var(--green);padding:12px 14px;border-radius:6px;margin:12px 0}
+.easy b:first-child{color:var(--green)}
+.warn{background:var(--redbg);border-left:5px solid var(--red);padding:12px 14px;border-radius:6px;margin:12px 0}
+.tip{background:var(--amberbg);border-left:5px solid var(--amber);padding:12px 14px;border-radius:6px;margin:12px 0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.term{background:var(--term);color:var(--termink);border-radius:8px;overflow:hidden;font:13.5px/1.55 ui-monospace,Consolas,monospace}
+.term .bar{background:#1d2b26;color:#9db8ae;padding:6px 10px;font-size:12px;display:flex;gap:6px;align-items:center}
+.term .bar i{width:9px;height:9px;border-radius:50%;background:#e0584d;display:inline-block}
+.term .bar i:nth-child(2){background:#f2b134}.term .bar i:nth-child(3){background:#3fb27f}
+.term .bar span{margin-left:6px}
+.term pre{margin:0;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.p{color:var(--prompt)}.o{color:var(--out)}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.93rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+svg{max-width:100%;height:auto;display:block;margin:12px auto}
+svg text{font-family:ui-monospace,Consolas,"Noto Sans Devanagari",monospace;fill:var(--ink)}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cols3>div{border:1px solid var(--line);border-radius:8px;padding:12px}
+nav ol{columns:2;padding-left:22px;margin:8px 0 0}
+nav a{color:var(--green)}
+a:focus-visible{outline:3px solid var(--prompt);outline-offset:2px}
+@media(max-width:640px){.duo,.cols3{grid-template-columns:1fr}nav ol{columns:1}h1{font-size:1.6rem}section{padding:18px 14px}}
+@media print{body{background:#fff}section{break-inside:avoid-page}}
+.pg{display:none!important}body{padding-bottom:70px}
+#foot{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+#foot #bar{flex:1;margin:0}#foot #lab{display:none}#foot a{color:var(--green);font-weight:700;white-space:nowrap}
+.lv{display:inline-block;background:var(--soft);color:var(--green);font-size:.85rem;font-weight:700;padding:3px 12px;border-radius:12px;margin-bottom:10px}
+.pg{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.pg button{font:inherit;background:var(--green);color:var(--card);border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
+.pg button:focus-visible{outline:3px solid var(--prompt);outline-offset:2px}
+#bar{height:6px;background:var(--line);border-radius:3px;margin:14px 0 0}#bar i{display:block;height:100%;background:var(--green);border-radius:3px;transition:width .3s}
+.qz{border:2px solid var(--green);border-radius:10px;padding:6px 16px 14px;margin-top:22px}
+.qz button{display:block;width:100%;text-align:left;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.qz button.ok{border-color:var(--green);background:var(--soft)}.qz button.bad{border-color:var(--red);background:var(--redbg)}
+.qz button:focus-visible{outline:3px solid var(--prompt);outline-offset:2px}
+.qz .fb{font-size:.92rem;color:var(--muted);margin:4px 0 12px}
+.pgn{text-align:right;color:var(--muted);font-size:.75rem;margin-top:14px}
+@page{size:A4;margin:0}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root:root:root{--bg:#fff;--card:#fff;--ink:#16211d;--muted:#55645e;--line:#d5dfda;--green:#0b7a62;--soft:#e4f3ee;--amber:#9a5b00;--amberbg:#fff4de;--red:#b42318;--redbg:#fdecea;--term:#0d1714}
+html{padding:0}body{background:#fff;padding:0}main{max-width:none;margin:0;padding:0}
+.js section{display:block!important;width:210mm;height:297mm;margin:0;border:0;border-radius:0;padding:12mm 12mm 18mm;overflow:hidden;break-after:page;position:relative}
+.js section:last-of-type{break-after:auto}
+.fit{width:calc(186mm / var(--z,1));zoom:var(--z,1)}
+.pgn{position:absolute;bottom:7mm;right:12mm;left:auto;margin:0}
+.pg,#foot{display:none!important}}
+:root{--bg:#eef1f5;--card:#fff;--ink:#1b2430;--muted:#5b6675;--line:#d3d9e1;--green:#1f3a5f;--soft:#e8eef6;--amber:#7a5b12;--amberbg:#f6f1e4;--red:#9b2c2c;--redbg:#f8ecec;--term:#14181f;--termink:#d8dee9;--prompt:#d9a441;--out:#8d9bb0}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141b;--card:#171e28;--ink:#e4e9f0;--muted:#97a3b3;--line:#2a3441;--green:#7fa8dc;--soft:#1d2a3c;--amber:#d9a441;--amberbg:#2a2418;--red:#e08a8a;--redbg:#2e1c1c;--term:#0a0d12}}
+:root[data-theme="dark"]{--bg:#0f141b;--card:#171e28;--ink:#e4e9f0;--muted:#97a3b3;--line:#2a3441;--green:#7fa8dc;--soft:#1d2a3c;--amber:#d9a441;--amberbg:#2a2418;--red:#e08a8a;--redbg:#2e1c1c;--term:#0a0d12}
+h1{font-size:1.7rem;border-bottom:3px solid var(--green);padding-bottom:10px;margin-bottom:6px}
+h2{border-bottom:1px solid var(--line);padding-bottom:8px;font-size:1.3rem}
+section{border-radius:6px}.easy,.warn,.tip{border-radius:3px}
+.term .bar i,.term .bar i:nth-child(2),.term .bar i:nth-child(3){background:#6b7686}
+#foot #bar i,#bar i{background:var(--green)}
+@media print{:root:root:root{--bg:#fff;--card:#fff;--ink:#1b2430;--muted:#5b6675;--line:#d3d9e1;--green:#1f3a5f;--soft:#e8eef6;--amber:#7a5b12;--amberbg:#f6f1e4;--red:#9b2c2c;--redbg:#f8ecec;--term:#14181f}}
+:root{--bg:#fafafa;--card:#fff;--line:#dfe3e8;--soft:#eff3f8}
+body{background:var(--bg)}section{box-shadow:none;border:1px solid var(--line)}th{background:var(--soft)}
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"],:root:root:root{--bg:#e9edf3;--card:#fff;--ink:#182230;--muted:#526174;--line:#dce3ec;--green:#172554;--soft:#eef2ff;--amber:#067647;--amberbg:#ecfdf3;--red:#b42318;--redbg:#fff1f0;--term:#111827;--termink:#f8fafc;--prompt:#fbbf24;--out:#9fb0c8}
+body{font-size:10pt;line-height:1.6}
+h1{font-size:22pt;color:#101828;border:0;padding:0;margin:6px 0 14px}
+h2{font-size:15pt;color:#172554;border-bottom:2px solid #dce3ec;padding-bottom:7px}
+h3{font-size:11.5pt;color:#24324a}
+section{border:0;border-radius:5px;box-shadow:0 5px 22px rgba(16,24,40,.09)}
+.easy{background:#eef2ff;border-left:4px solid #344fc1;border-radius:7px}.easy b:first-child{color:#344fc1}
+.warn,.tip{border-left-width:4px;border-radius:7px}
+code{background:#f1f3f7;color:#a11b45}
+a{color:#2447b8}
+table{font-size:9pt}th{background:#172554;color:#fff;font-weight:600}tr:nth-child(even) td{background:#f7f9fc}
+.term{border-radius:7px;background:#111827}.term .bar{background:#1f2937}.term .bar i{display:none}.term .bar span{margin:0}
+.qz{border:1px solid #dce3ec;border-radius:7px}
+@media print{section{box-shadow:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <h1>Commands सीखें: Windows CMD और Linux</h1>
+ <p class="lead">Computer को mouse की जगह text लिखकर चलाना सीखें। हर topic में पहले आसान explanation, फिर example और picture।</p>
+ <nav><b>इस guide में:</b>
+  <ol><li><a href="#s1">Command Line क्या है?</a></li><li><a href="#s2">DOS, CMD और Linux का फर्क</a></li><li><a href="#s3">Path: file का पता</a></li><li><a href="#s4">Files और folders की commands</a></li><li><a href="#s5">खोजना और system जानकारी</a></li><li><a href="#s6">पहला अभ्यास</a></li><li><a href="#s7">Pipe और Redirection</a></li><li><a href="#s8">सुरक्षा और गलतियाँ</a></li><li><a href="#s9">शब्दावली</a></li></ol></nav>
+</header>
+
+<section id="s0">
+ <h2>Series का नक्शा: आसान से कठिन</h2>
+ <div class="easy"><b>आसान भाषा में:</b> यह guide सीढ़ी की तरह है। हर पेज पिछले पेज पर टिका है, इसलिए क्रम से पढ़ें और हर पेज के बाद उदाहरण खुद चलाएँ।</div>
+ <div class="tw"><table>
+  <tr><th>Level</th><th>पेज</th><th>क्या सीखेंगे</th></tr>
+  <tr><td>1 · बुनियाद</td><td>1–3</td><td>CLI क्या है, DOS/CMD/Linux का फर्क, path</td></tr>
+  <tr><td>2 · रोज़ की commands</td><td>4–5</td><td>files और folders, पहला अभ्यास</td></tr>
+  <tr><td>3 · मध्यम</td><td>6–8</td><td>खोजना, system info, pipe, सुरक्षा</td></tr>
+  <tr><td>4 · आगे बढ़ें</td><td>9–12</td><td>permissions, scripts, PATH, install और PowerShell</td></tr>
+  <tr><td>Revision</td><td>13–14</td><td>7 दिन की योजना, आम errors, शब्दावली</td></tr>
+ </table></div>
+ <h3>Terminal खोलें कैसे?</h3>
+ <p><b>Windows:</b> <code>Win + R</code> दबाएँ, <code>cmd</code> लिखें, Enter। <b>Linux:</b> अधिकतर desktops में <code>Ctrl + Alt + T</code>। <b>Android phone:</b> Termux app से Linux जैसा terminal मिलता है। <b>Mac:</b> Terminal app (वहाँ भी Linux जैसी commands चलती हैं)।</p>
+ <div class="tip"><b>सीखने का नियम:</b> पढ़ो, टाइप करो, गलती करो, error पढ़ो। Error message दुश्मन नहीं, रास्ता दिखाने वाला है। Commands को copy-paste की जगह हाथ से टाइप करें, तभी याद रहती हैं।</div>
+</section>
+
+<section id="s1">
+ <h2>1. Command Line क्या है?</h2>
+ <div class="easy"><b>आसान भाषा में:</b> Mouse से click करना = होटल में menu देखकर उँगली रखना। Command लिखना = waiter को बोलकर order देना। दोनों से खाना (काम) मिलता है, बस तरीका अलग है।</div>
+ <p><b>GUI</b> में icons, windows और mouse चलते हैं। <b>CLI</b> में हम text command लिखते हैं और Enter दबाते हैं।</p>
+ <div class="duo">
+  <div class="term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span></div><pre><span class="p">$</span> ls
+<span class="o">Documents  Downloads  Music</span></pre></div>
+  <div class="term"><div class="bar"><i></i><i></i><i></i><span>Command Prompt</span></div><pre><span class="p">C:\Users\Aman&gt;</span>dir
+<span class="o">Documents  Downloads  Music</span></pre></div>
+ </div>
+ <p>ऊपर की picture में <code>$</code> या <code>C:\Users\Aman&gt;</code> को <b>prompt</b> कहते हैं। इसका मतलब है: "computer तैयार है, अपनी command लिखिए।"</p>
+ <div class="cols3">
+  <div><b>Terminal</b><br>वह window जहाँ आप टाइप करते हैं और जवाब देखते हैं।</div>
+  <div><b>Shell</b><br>वह program जो आपकी command समझकर काम करता है। Linux में Bash, Windows CMD में cmd.exe।</div>
+  <div><b>Command</b><br>आपका आदेश, जैसे <code>dir</code> यानी "folder की list दिखाओ"।</div>
+ </div>
+<h3>Terminal खोलें कैसे?</h3>
+ <p><b>Windows:</b> <code>Win + R</code> दबाएँ, <code>cmd</code> लिखें, Enter। <b>Linux:</b> अधिकतर desktops में <code>Ctrl + Alt + T</code>। <b>Android phone:</b> Termux app से Linux जैसा terminal मिलता है। <b>Mac:</b> Terminal app।</p>
+</section>
+
+<section id="s2">
+ <h2>2. MS-DOS, Windows CMD और Linux का फर्क</h2>
+ <div class="easy"><b>आसान भाषा में:</b> MS-DOS पुराना operating system था। CMD आज के Windows के अंदर चलने वाली एक window है, जिसमें कई commands DOS जैसी दिखती हैं। Linux बिल्कुल अलग परिवार है।</div>
+ <div class="tw"><table>
+  <tr><th>बात</th><th>Windows CMD</th><th>Linux</th></tr>
+  <tr><td>Shell</td><td><code>cmd.exe</code></td><td>Bash, Zsh</td></tr>
+  <tr><td>Path में अलग करने का चिह्न</td><td><code>\</code> जैसे <code>C:\Users\Aman</code></td><td><code>/</code> जैसे <code>/home/aman</code></td></tr>
+  <tr><td>Drives</td><td>अलग letters: <code>C:</code>, <code>D:</code></td><td>एक ही tree, जिसकी जड़ <code>/</code> है</td></tr>
+  <tr><td>Capital/small अक्षर</td><td>आमतौर पर फर्क नहीं पड़ता</td><td>फर्क पड़ता है: <code>File</code> और <code>file</code> अलग</td></tr>
+  <tr><td>Options</td><td>slash: <code>dir /w</code></td><td>dash: <code>ls -l</code></td></tr>
+ </table></div>
+ <div class="tip"><b>याद रखें:</b> "CMD, MS-DOS का नया version है" कहना सही नहीं। CMD अलग program है।</div>
+</section>
+
+<section id="s3">
+ <h2>3. Path: file का पता</h2>
+ <div class="easy"><b>आसान भाषा में:</b> Path घर के पते जैसा है: देश → राज्य → शहर → गली → मकान। Computer में: drive → folder → folder → file।</div>
+ <svg viewBox="0 0 520 230" role="img" aria-label="Folder tree: Users, Aman, Documents, note.txt">
+  <g stroke="currentColor" fill="none" stroke-width="1.5" style="color:var(--muted)"><path d="M60 40V190M60 70H100M60 110H100M60 150H100M60 190H100"/></g>
+  <text x="20" y="30" font-size="15" font-weight="700">C:\ (Windows) या / (Linux)</text>
+  <text x="108" y="75" font-size="14">Users/</text><text x="108" y="115" font-size="14">Aman/</text><text x="108" y="155" font-size="14">Documents/</text><text x="108" y="195" font-size="14">note.txt</text>
+  <text x="250" y="195" font-size="13" style="fill:var(--green)">← पूरा पता: C:\Users\Aman\Documents\note.txt</text>
+ </svg>
+ <p><b>Absolute path</b> = शुरू (जड़) से पूरा पता। <b>Relative path</b> = जहाँ अभी खड़े हैं, वहाँ से पता, जैसे <code>cd notes</code>।</p>
+ <div class="tw"><table>
+  <tr><th>Symbol</th><th>मतलब</th><th>Example</th></tr>
+  <tr><td><code>.</code></td><td>अभी वाला folder</td><td><code>./file.txt</code></td></tr>
+  <tr><td><code>..</code></td><td>एक folder ऊपर (parent)</td><td><code>cd ..</code></td></tr>
+  <tr><td><code>~</code></td><td>Linux में आपका home folder</td><td><code>cd ~</code></td></tr>
+ </table></div>
+ <div class="tip"><b>Windows में drive बदलना:</b> <code>cd /d D:\Folder</code> लिखें, नहीं तो सिर्फ <code>D:</code> लिखकर drive बदलें।</div>
+</section>
+
+<section id="s4">
+ <h2>4. Files और folders की commands</h2>
+ <div class="easy"><b>आसान भाषा में:</b> ये वही काम हैं जो आप File Explorer में करते हैं: देखना, खोलना, बनाना, copy, move, delete। बस अब लिखकर।</div>
+ <div class="tw"><table>
+  <tr><th>काम</th><th>Windows CMD</th><th>Linux</th><th>समझिए</th></tr>
+  <tr><td>Folder की list</td><td><code>dir</code></td><td><code>ls</code></td><td>अंदर क्या रखा है देखना। Linux में <code>ls -la</code> hidden files भी दिखाता है।</td></tr>
+  <tr><td>Folder में जाना</td><td><code>cd folder</code></td><td><code>cd folder</code></td><td>Folder के अंदर घुसना। बाहर आने के लिए <code>cd ..</code></td></tr>
+  <tr><td>अभी कहाँ हैं?</td><td><code>cd</code></td><td><code>pwd</code></td><td>Current folder का पता</td></tr>
+  <tr><td>नया folder</td><td><code>mkdir notes</code></td><td><code>mkdir notes</code></td><td>Folder बनाना</td></tr>
+  <tr><td>Copy</td><td><code>copy a.txt b.txt</code></td><td><code>cp a.txt b.txt</code></td><td>a.txt की नकल b.txt में</td></tr>
+  <tr><td>Move / नाम बदलना</td><td><code>move a.txt folder\</code><br><code>ren old new</code></td><td><code>mv a.txt folder/</code><br><code>mv old new</code></td><td>Linux में <code>mv</code> दोनों काम करता है</td></tr>
+  <tr><td>File delete</td><td><code>del file.txt</code></td><td><code>rm file.txt</code></td><td>Recycle Bin में नहीं जाती, सीधे हट जाती है</td></tr>
+  <tr><td>Folder delete</td><td><code>rmdir /s notes</code></td><td><code>rm -r notes</code></td><td>अंदर का सब कुछ भी हटेगा, सावधान!</td></tr>
+  <tr><td>File पढ़ना</td><td><code>type file.txt</code></td><td><code>cat file.txt</code></td><td>File का text screen पर</td></tr>
+  <tr><td>Screen साफ</td><td><code>cls</code></td><td><code>clear</code></td><td>Terminal खाली करना</td></tr>
+ </table></div>
+ <h3>तस्वीर में देखें: folder में जाना और वापस आना</h3>
+ <div class="term"><div class="bar"><i></i><i></i><i></i><span>Linux Terminal</span></div><pre><span class="p">$</span> pwd
+<span class="o">/home/aman</span>
+<span class="p">$</span> mkdir notes
+<span class="p">$</span> cd notes
+<span class="p">$</span> pwd
+<span class="o">/home/aman/notes</span>
+<span class="p">$</span> cd ..
+<span class="p">$</span> pwd
+<span class="o">/home/aman</span></pre></div>
+ <p>देखिए: <code>cd notes</code> के बाद path बदल गया, और <code>cd ..</code> से वापस आ गया।</p>
+</section>
+
+<section id="s5">
+ <h2>5. खोजना और system की जानकारी</h2>
+ <div class="easy"><b>आसान भाषा में:</b> ये commands computer से सवाल पूछती हैं: "इस file में यह शब्द कहाँ है?", "मेरा IP क्या है?", "कौन-सा program चल रहा है?"</div>
+ <div class="tw"><table>
+  <tr><th>काम</th><th>Windows CMD</th><th>Linux</th><th>समझिए</th></tr>
+  <tr><td>File के अंदर शब्द खोजना</td><td><code>findstr "शब्द" file.txt</code></td><td><code>grep "शब्द" file.txt</code></td><td>Linux में <code>find</code> file का नाम खोजता है, text नहीं</td></tr>
+  <tr><td>Help</td><td><code>dir /?</code></td><td><code>ls --help</code></td><td>Command का manual। Linux में <code>man ls</code>, बाहर निकलने को <code>q</code></td></tr>
+  <tr><td>मैं कौन हूँ?</td><td><code>whoami</code></td><td><code>whoami</code></td><td>Login user का नाम</td></tr>
+  <tr><td>IP address</td><td><code>ipconfig</code></td><td><code>ip addr</code></td><td>Network की जानकारी</td></tr>
+  <tr><td>Internet जाँच</td><td><code>ping google.com</code></td><td><code>ping google.com</code></td><td>Linux में चलता रहता है, रोकने को <code>Ctrl + C</code></td></tr>
+  <tr><td>चलते programs</td><td><code>tasklist</code></td><td><code>ps aux</code></td><td>Linux में <code>top</code> live list देता है</td></tr>
+  <tr><td>Program बंद करना</td><td><code>taskkill /PID 1234</code></td><td><code>kill 1234</code></td><td>1234 = program की PID (पहचान संख्या)</td></tr>
+ </table></div>
+ <div class="term"><div class="bar"><i></i><i></i><i></i><span>ping का नतीजा</span></div><pre><span class="p">$</span> ping google.com
+<span class="o">64 bytes from google.com: time=24 ms</span>
+<span class="o">64 bytes from google.com: time=23 ms</span></pre></div>
+ <p>Reply आ रहा है, यानी internet चल रहा है। <code>time</code> जितना कम, connection उतना तेज़।</p>
+</section>
+
+<section id="s6">
+ <h2>6. पहला अभ्यास: खुद करके देखें</h2>
+ <div class="easy"><b>आसान भाषा में:</b> हम एक folder बनाएँगे, उसमें एक file लिखेंगे, फिर उसे पढ़ेंगे और उसकी copy बनाएँगे। यह बिल्कुल सुरक्षित है।</div>
+ <div class="duo">
+  <div class="term"><div class="bar"><i></i><i></i><i></i><span>Linux / Termux</span></div><pre><span class="p">$</span> mkdir practice
+<span class="p">$</span> cd practice
+<span class="p">$</span> echo "Hello Linux" &gt; note.txt
+<span class="p">$</span> ls -l
+<span class="o">-rw-r--r-- 1 aman aman 12 note.txt</span>
+<span class="p">$</span> cat note.txt
+<span class="o">Hello Linux</span>
+<span class="p">$</span> cp note.txt copy.txt</pre></div>
+  <div class="term"><div class="bar"><i></i><i></i><i></i><span>Windows CMD</span></div><pre><span class="p">&gt;</span>mkdir practice
+<span class="p">&gt;</span>cd practice
+<span class="p">&gt;</span>echo Hello CMD &gt; note.txt
+<span class="p">&gt;</span>dir
+<span class="o">note.txt</span>
+<span class="p">&gt;</span>type note.txt
+<span class="o">Hello CMD</span>
+<span class="p">&gt;</span>copy note.txt copy.txt</pre></div>
+ </div>
+ <h3>हर line क्या करती है</h3>
+ <p><code>mkdir practice</code> folder बनाती है। <code>cd practice</code> उसके अंदर ले जाती है। <code>echo ... &gt; note.txt</code> text को file में लिख देती है। <code>ls -l</code> / <code>dir</code> से file दिखती है। <code>cat</code> / <code>type</code> से अंदर का text दिखता है।</p>
+ <div class="tip"><b>समस्या आने पर:</b> अगर <code>practice</code> folder पहले से है तो error आएगा। कोई दूसरा नाम रख लें, जैसे <code>practice2</code>।</div>
+</section>
+
+<section id="s7">
+ <h2>7. Pipe और Redirection</h2>
+ <div class="easy"><b>आसान भाषा में:</b> <b>Redirection</b> = जवाब को screen की जगह file में रख देना (जैसे पर्ची पर लिखना)। <b>Pipe</b> = एक command का जवाब सीधे दूसरी command को पकड़ा देना (जैसे पानी की पाइप)।</div>
+ <svg viewBox="0 0 560 120" role="img" aria-label="Pipe: ps aux, pipe, grep firefox, result">
+  <g stroke="currentColor" stroke-width="1.6" style="color:var(--green)" fill="var(--soft)"><rect x="10" y="30" width="130" height="50" rx="8"/><rect x="215" y="30" width="150" height="50" rx="8"/><rect x="440" y="30" width="110" height="50" rx="8"/></g>
+  <text x="30" y="61" font-size="15">ps aux</text><text x="233" y="61" font-size="15">grep firefox</text><text x="462" y="61" font-size="15">नतीजा</text>
+  <g stroke="var(--amber)" stroke-width="3" fill="none"><path d="M140 55H215M365 55H440"/></g>
+  <text x="165" y="48" font-size="20" style="fill:var(--amber)">|</text>
+  <text x="10" y="105" font-size="12" style="fill:var(--muted)">सब programs की list</text><text x="215" y="105" font-size="12" style="fill:var(--muted)">सिर्फ firefox वाली line छाँटो</text>
+ </svg>
+ <div class="tw"><table>
+  <tr><th>Symbol</th><th>काम</th><th>Example</th></tr>
+  <tr><td><code>&gt;</code></td><td>Output file में लिखो (पुरानी file मिट जाती है)</td><td><code>ls &gt; list.txt</code></td></tr>
+  <tr><td><code>&gt;&gt;</code></td><td>File के आखिर में जोड़ो</td><td><code>echo "Line 2" &gt;&gt; note.txt</code></td></tr>
+  <tr><td><code>|</code></td><td>Output अगली command को दो</td><td><code>ps aux | grep firefox</code></td></tr>
+  <tr><td><code>2&gt;</code></td><td>सिर्फ error को file में भेजो</td><td><code>command 2&gt; error.txt</code></td></tr>
+ </table></div>
+ <div class="warn"><b>ध्यान:</b> एक <code>&gt;</code> पुरानी file को overwrite कर देता है। पुराना text बचाना हो तो <code>&gt;&gt;</code> इस्तेमाल करें।</div>
+</section>
+
+<section id="s8">
+ <h2>8. सुरक्षा और आम गलतियाँ</h2>
+ <div class="warn"><b>सबसे ज़रूरी:</b> <code>rm -rf</code>, <code>rm -r</code>, <code>del /s</code> और <code>rmdir /s</code> बहुत सारी files एक साथ हटा सकती हैं, और वापस नहीं आतीं। गलत path पर कभी न चलाएँ।</div>
+ <div class="cols3">
+  <div><b>Space ज़रूरी है</b><br><code>cd ..</code> सही है, Linux में <code>cd..</code> काम नहीं करता।</div>
+  <div><b>नाम में space हो</b><br>Quotes लगाएँ: <code>cd "my notes"</code></div>
+  <div><b>Tab दबाएँ</b><br>आधा नाम लिखकर Tab दबाने से नाम अपने आप पूरा होता है।</div>
+  <div><b>Ctrl + C</b><br>चलती command को रोक देता है।</div>
+  <div><b>Admin / sudo</b><br>अनजान command को कभी admin या <code>sudo</code> से न चलाएँ।</div>
+  <div><b>पहले देखो, फिर हटाओ</b><br>Delete से पहले <code>ls</code> / <code>dir</code> और <code>pwd</code> / <code>cd</code> से जगह जाँच लें।</div>
+ </div>
+</section>
+
+<section id="s10">
+ <h2>10. Permissions और sudo</h2>
+ <div class="easy"><b>आसान भाषा में:</b> हर file पर ताले-चाबी का नियम होता है: कौन <b>पढ़</b> सकता है (read), कौन <b>लिख</b> सकता है (write), कौन <b>चला</b> सकता है (execute)।</div>
+ <div class="term"><div class="bar"><i></i><i></i><i></i><span>Linux</span></div><pre><span class="p">$</span> ls -l note.txt
+<span class="o">-rw-r--r-- 1 aman aman 12 note.txt</span></pre></div>
+ <p>पहला अक्षर: <code>-</code> = file, <code>d</code> = folder। फिर तीन-तीन अक्षरों के तीन group: <b>मालिक (owner)</b> <code>rw-</code>, <b>group</b> <code>r--</code>, <b>बाकी सब</b> <code>r--</code>। यानी मालिक पढ़-लिख सकता है, बाकी सिर्फ पढ़ सकते हैं।</p>
+ <div class="tw"><table>
+  <tr><th>अक्षर</th><th>अंक</th><th>Number से permission</th></tr>
+  <tr><td><code>r</code> पढ़ना</td><td>4</td><td><code>644</code> = <code>rw-r--r--</code> (आम file)</td></tr>
+  <tr><td><code>w</code> लिखना</td><td>2</td><td><code>755</code> = <code>rwxr-xr-x</code> (चलने वाली file)</td></tr>
+  <tr><td><code>x</code> चलाना</td><td>1</td><td>7 = 4+2+1, 5 = 4+1, 6 = 4+2</td></tr>
+ </table></div>
+ <p><code>chmod +x script.sh</code> file को चलने लायक बनाता है। <code>chmod 644 note.txt</code> number से permission तय करता है।</p>
+ <h3>sudo और Administrator</h3>
+ <p>Linux में <code>sudo command</code> एक command को admin (root) की ताकत से चलाता है। Windows में Start में <b>Command Prompt</b> पर right-click करके <b>Run as administrator</b> चुनें।</p>
+ <div class="warn"><b>Permission denied</b> का मतलब है कि आपके पास अधिकार नहीं। पहले समझें क्यों। सीधे <code>sudo</code> लगा देना आदत न बनाएँ, क्योंकि गलत command पूरे system को बिगाड़ सकती है।</div>
+</section>
+
+<section id="s11">
+ <h2>11. Scripts: commands की list को file बनाना</h2>
+ <div class="easy"><b>आसान भाषा में:</b> रोज़ वही 5 commands टाइप करने की जगह उन्हें एक file में लिख दें और एक बार में चला दें। इसे <b>script</b> कहते हैं, जैसे रसोई की recipe।</div>
+ <div class="duo">
+  <div class="term"><div class="bar"><i></i><i></i><i></i><span>hello.sh (Linux)</span></div><pre>#!/bin/bash
+naam="Aman"
+echo "Namaste $naam"
+for i in 1 2 3; do echo $i; done</pre></div>
+  <div class="term"><div class="bar"><i></i><i></i><i></i><span>hello.bat (Windows)</span></div><pre>@echo off
+set naam=Aman
+echo Namaste %naam%
+for %%i in (1 2 3) do echo %%i
+pause</pre></div>
+ </div>
+ <p><b>चलाना:</b> Linux में <code>chmod +x hello.sh</code> फिर <code>./hello.sh</code>। Windows में बस <code>hello.bat</code> लिखें।</p>
+ <ul><li><code>#!/bin/bash</code> पहली line बताती है कि script किस shell से चलेगी।</li><li><b>Variable</b> = नाम वाला डिब्बा। Linux में पढ़ने को <code>$naam</code>, Windows में <code>%naam%</code>।</li><li><b>Loop</b> = एक काम बार-बार दोहराना। Batch file के अंदर <code>%%i</code>, सीधे CMD में <code>%i</code> लिखते हैं।</li><li><code>echo off</code> और <code>pause</code> सिर्फ Windows में: पहला extra लाइनें छुपाता है, दूसरा window बंद होने से पहले रोकता है।</li></ul>
+</section>
+
+<section id="s12">
+ <h2>12. PATH और software install</h2>
+ <div class="easy"><b>आसान भाषा में:</b> जब आप <code>python</code> लिखते हैं, computer ढूँढता है कि यह program कहाँ रखा है। वह कुछ तय folders में देखता है। इन folders की list को <b>PATH</b> कहते हैं, जैसे फ़ोन की contact list: नाम लिखो, नंबर मिल जाता है।</div>
+ <p>PATH देखें: Windows <code>echo %PATH%</code>, Linux <code>echo $PATH</code>। कोई program कहाँ से चल रहा है: <code>where python</code> या <code>command -v python</code>।</p>
+ <h3>Software install (command से)</h3>
+ <div class="tw"><table>
+  <tr><th>Platform</th><th>Install command (उदाहरण)</th></tr>
+  <tr><td>Ubuntu / Debian</td><td><code>sudo apt update</code> फिर <code>sudo apt install tree</code></td></tr>
+  <tr><td>Termux (Android)</td><td><code>pkg install tree</code></td></tr>
+  <tr><td>Windows 10/11</td><td><code>winget install Git.Git</code></td></tr>
+ </table></div>
+ <div class="tip"><b>सावधानी:</b> सिर्फ भरोसेमंद, official स्रोत से install करें। इंटरनेट पर मिली अनजान command को बिना समझे paste न करें।</div>
+ <h3>आम errors का मतलब</h3>
+ <div class="tw"><table>
+  <tr><th>Error</th><th>असल मतलब और हल</th></tr>
+  <tr><td><code>command not found</code><br><code>is not recognized</code></td><td>Command का नाम गलत है, या program installed/PATH में नहीं। Spelling देखें।</td></tr>
+  <tr><td><code>No such file or directory</code><br><code>cannot find the path</code></td><td>File/folder वहाँ नहीं है। <code>pwd</code>/<code>cd</code> और <code>ls</code>/<code>dir</code> से जगह जाँचें।</td></tr>
+  <tr><td><code>Permission denied</code><br><code>Access is denied</code></td><td>अधिकार नहीं है। Permissions देखें, ज़रूरी हो तो admin से चलाएँ।</td></tr>
+  <tr><td><code>File exists</code></td><td>उस नाम की चीज़ पहले से है। नया नाम चुनें।</td></tr>
+ </table></div>
+</section>
+
+<section id="s14">
+ <h2>14. PowerShell: Windows का आधुनिक shell</h2>
+ <div class="easy"><b>आसान भाषा में:</b> CMD पुरानी साइकिल है, PowerShell नई गाड़ी। CMD सिर्फ text देता है, जबकि PowerShell हर चीज़ को जानकारी वाले डिब्बे (object) की तरह देता है, जिसे छाँटा, सजाया और गिना जा सकता है।</div>
+ <p><b>खोलें:</b> Start में <b>PowerShell</b> या <b>Terminal</b> लिखकर खोजें। इसकी commands का नाम <b>क्रिया-वस्तु</b> (Verb-Noun) जैसा होता है: <code>Get-Process</code> = प्रोग्राम लाओ।</p>
+ <div class="tw"><table>
+  <tr><th>काम</th><th>CMD</th><th>PowerShell (छोटा नाम)</th></tr>
+  <tr><td>List देखना</td><td><code>dir</code></td><td><code>Get-ChildItem</code> (<code>ls</code>, <code>dir</code>)</td></tr>
+  <tr><td>Folder में जाना</td><td><code>cd</code></td><td><code>Set-Location</code> (<code>cd</code>)</td></tr>
+  <tr><td>Copy / Move</td><td><code>copy</code> / <code>move</code></td><td><code>Copy-Item</code> (<code>cp</code>) / <code>Move-Item</code> (<code>mv</code>)</td></tr>
+  <tr><td>Delete</td><td><code>del</code></td><td><code>Remove-Item</code> (<code>rm</code>)</td></tr>
+  <tr><td>File पढ़ना</td><td><code>type</code></td><td><code>Get-Content</code> (<code>cat</code>)</td></tr>
+  <tr><td>Text खोजना</td><td><code>findstr</code></td><td><code>Select-String</code></td></tr>
+  <tr><td>चलते programs</td><td><code>tasklist</code></td><td><code>Get-Process</code> (<code>ps</code>)</td></tr>
+ </table></div>
+ <div class="term"><div class="bar"><i></i><i></i><i></i><span>PowerShell</span></div><pre><span class="p">PS&gt;</span> Get-Process | Sort-Object CPU -Descending | Select-Object -First 5
+<span class="o">सबसे ज़्यादा CPU लेने वाले 5 programs की list</span></pre></div>
+ <p>यहाँ pipe तीन काम जोड़ता है: सब programs लाओ, CPU के हिसाब से उल्टा सजाओ, पहले 5 चुनो।</p>
+ <div class="tip"><b>Help कैसे मिले:</b> <code>Get-Help Get-Process</code> से मदद, <code>Get-Command *process*</code> से मिलती-जुलती commands।</div>
+ <div class="warn"><b>Script रुक जाए तो:</b> PowerShell की <code>.ps1</code> files अक्सर Execution Policy से रोकी जाती हैं। सुरक्षा बंद करने वाली command बिना समझे न चलाएँ। पहले <code>Get-ExecutionPolicy</code> से स्थिति देखें।</div>
+</section>
+
+<section id="s13">
+ <h2>13. Revision: 7 दिन की योजना</h2>
+ <div class="easy"><b>आसान भाषा में:</b> रोज़ 15 मिनट काफी हैं। हर दिन पिछले दिन की commands भी एक बार दोहराएँ।</div>
+ <ol>
+  <li><b>दिन 1:</b> <code>pwd</code>, <code>ls</code>/<code>dir</code>, <code>cd</code>, <code>cd ..</code></li>
+  <li><b>दिन 2:</b> <code>mkdir</code>, <code>cp</code>/<code>copy</code>, <code>mv</code>/<code>move</code></li>
+  <li><b>दिन 3:</b> <code>echo</code>, <code>&gt;</code>, <code>&gt;&gt;</code>, <code>cat</code>/<code>type</code></li>
+  <li><b>दिन 4:</b> <code>grep</code>/<code>findstr</code> और pipe <code>|</code></li>
+  <li><b>दिन 5:</b> <code>ping</code>, <code>ipconfig</code>/<code>ip addr</code>, <code>tasklist</code>/<code>ps aux</code></li>
+  <li><b>दिन 6:</b> <code>chmod</code>, एक छोटी script बनाकर चलाना</li>
+  <li><b>दिन 7:</b> मिनी project: <code>project</code> folder बनाएँ, उसमें 3 files लिखें, एक में शब्द खोजें, सब की copy बनाएँ और सबके लिए एक script लिखें।</li>
+ </ol>
+ <div class="tip"><b>आगे के विषय:</b> PowerShell, Git, SSH (दूसरे computer से जुड़ना), cron (समय पर अपने आप काम चलाना)। ये इस series के बाद सीखने लायक हैं।</div>
+</section>
+
+<section id="s9">
+ <h2>9. छोटी शब्दावली</h2>
+ <div class="tw"><table>
+  <tr><th>शब्द</th><th>आसान मतलब</th></tr>
+  <tr><td>Directory</td><td>Folder</td></tr>
+  <tr><td>Working directory</td><td>जिस folder में आप अभी खड़े हैं</td></tr>
+  <tr><td>Argument</td><td>Command को दिया गया नाम/चीज़, जैसे <code>cd notes</code> में <code>notes</code></td></tr>
+  <tr><td>Option / Flag</td><td>Command का तरीका बदलने वाला जोड़, जैसे <code>-l</code> या <code>/w</code></td></tr>
+  <tr><td>PID</td><td>चल रहे program का नंबर</td></tr>
+  <tr><td>Output / Error</td><td>Command का सही जवाब / गलती का संदेश</td></tr>
+ </table></div>
+ <div class="easy"><b>अगला कदम:</b> पहले सिर्फ <code>dir/ls</code>, <code>cd</code>, <code>mkdir</code> और <code>copy/cp</code> रोज़ 10 मिनट चलाएँ। Delete वाली commands तब तक छोड़ें जब तक अच्छी तरह न समझ लें।</div>
+ <p><small>और पढ़ने के लिए: <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands" target="_blank" rel="noopener">Microsoft Windows Commands</a> और <a href="https://man7.org/linux/man-pages/" target="_blank" rel="noopener">Linux man-pages</a></small></p>
+</section>
+</main>
+<script>
+(function(){
+var d=document,order=['s1','s2','s3','s4','s6','s5','s7','s8','s10','s11','s12','s14','s9'];
+var lv={s0:'शुरुआत',s1:'Level 1 · बुनियाद',s2:'Level 1 · बुनियाद',s3:'Level 1 · बुनियाद',s4:'Level 2 · रोज़ की commands',s6:'Level 2 · रोज़ की commands',s5:'Level 3 · मध्यम',s7:'Level 3 · मध्यम',s8:'Level 3 · सुरक्षा',s10:'Level 4 · आगे बढ़ें',s11:'Level 4 · आगे बढ़ें',s12:'Level 4 · आगे बढ़ें',s14:'Level 4 · आगे बढ़ें',s13:'Revision',s9:'Revision'};
+var EZ={s1:'Command Line Interface (CLI) में कार्य text commands के माध्यम से किए जाते हैं। इसमें कम संसाधनों में तेज़ और दोहराए जाने योग्य (automation के अनुकूल) काम संभव होता है, इसलिए system administration और programming में इसका व्यापक उपयोग होता है।',
+s2:'MS-DOS एक पुराना disk operating system था। Windows CMD (cmd.exe) आधुनिक Windows में चलने वाला command interpreter है, जिसकी कई commands DOS से मिलती-जुलती हैं। Linux kernel पर आधारित operating systems (distributions) की संरचना और commands इनसे अलग हैं।',
+s3:'Path किसी file या folder का स्थान बताता है। Absolute path root या drive से पूरा पता देता है, जबकि relative path वर्तमान working directory के आधार पर तय होता है।',
+s4:'ये commands file manager के कार्य (देखना, बनाना, copy, move, delete) text रूप में करती हैं। Command line से की गई delete प्रक्रिया सामान्यतः Recycle Bin या Trash को bypass करती है।',
+s6:'इस अभ्यास में एक folder बनाया जाता है, उसमें text file लिखी जाती है, उसकी सामग्री पढ़ी जाती है और उसकी copy बनाई जाती है। यह प्रक्रिया सुरक्षित है और commands का सही क्रम समझाती है।',
+s5:'ये commands system की स्थिति जाँचने के लिए हैं: text search, network configuration, connectivity test और चल रही processes।',
+s7:'Redirection किसी command का output screen की जगह file में भेजता है। Pipe एक command के output को दूसरी command के input के रूप में देता है।',
+s10:'Linux में हर file पर तीन अधिकार लागू होते हैं: read (पढ़ना), write (लिखना) और execute (चलाना)। ये owner, group और अन्य users के लिए अलग-अलग निर्धारित होते हैं।',
+s11:'Script commands का क्रमबद्ध समूह है, जिसे file में सहेजकर बार-बार चलाया जा सकता है। इससे दोहराए जाने वाले कार्य automate होते हैं।',
+s12:'PATH उन directories की सूची है जिनमें shell किसी command का executable खोजता है। Command न मिलने का एक सामान्य कारण यह है कि program PATH में मौजूद नहीं है।',
+s14:'PowerShell Windows का आधुनिक shell और scripting भाषा है। यह केवल text के बजाय objects के साथ काम करता है, जिससे filtering, sorting और selection सरल हो जाते हैं।'};
+var QZ={
+s3:{t:'Level 1',q:[{q:'Prompt (जैसे $) का मतलब?',o:['Computer आपकी command के लिए तैयार है','Computer बंद हो रहा है','Error आया है'],a:0,e:'Prompt कहता है: अब लिखिए।'},{q:'Linux path में folders अलग करने का चिह्न?',o:['\\','/',':'],a:1,e:'Windows में \\, Linux में /।'},{q:'cd .. क्या करता है?',o:['एक folder ऊपर जाता है','Folder delete करता है','Screen साफ करता है'],a:0,e:'.. यानी parent folder।'}]},
+s6:{t:'Level 2',q:[{q:'Windows में file copy की command?',o:['cp','copy','mv'],a:1,e:'Linux में cp होता है।'},{q:'Linux में नया folder बनाने की command?',o:['mkdir','dir','cls'],a:0,e:'mkdir = make directory।'},{q:'echo Hi > a.txt दो बार चलाएँ तो?',o:['Hi दो बार लिखा जाएगा','पुराना लिखा मिटकर एक बार रहेगा','Error आएगा'],a:1,e:'> overwrite करता है, जोड़ने के लिए >> लिखें।'}]},
+s8:{t:'Level 3',q:[{q:'Linux में file के अंदर शब्द कैसे खोजें?',o:['grep','cls','pwd'],a:0,e:'Windows में findstr।'},{q:'ps aux | grep firefox में | का काम?',o:['पहली command का output दूसरी को देना','File delete करना','Program बंद करना'],a:0,e:'यही pipe है।'},{q:'CLI से delete की file आमतौर पर कहाँ जाती है?',o:['Recycle Bin / Trash में','सीधे हट जाती है','Desktop पर'],a:1,e:'इसीलिए delete से पहले दो बार सोचें।'}]},
+s14:{t:'Level 4',q:[{q:'chmod 755 में owner के permission?',o:['rwx','r--','rw-'],a:0,e:'7 = 4+2+1 = read, write, execute।'},{q:'command not found का सबसे आम कारण?',o:['नाम गलत या program PATH में नहीं','Internet बंद','Screen छोटी'],a:0,e:'Spelling और PATH देखें।'},{q:'Linux script में variable naam पढ़ने को?',o:['%naam%','$naam','#naam'],a:1,e:'%naam% Windows batch में।'},{q:'PowerShell commands का नाम किस ढंग का होता है?',o:['Verb-Noun, जैसे Get-Process','सिर्फ तीन अक्षर','सिर्फ अंक'],a:0,e:'Get, Set, Copy जैसी क्रिया + वस्तु।'}]}};
+function mkq(L){var w=d.createElement('div');w.className='qz';w.innerHTML='<h3>अभ्यास प्रश्न: '+L.t+'</h3>';
+L.q.forEach(function(x,n){var b=d.createElement('div');b.innerHTML='<p><b>'+(n+1)+'. '+x.q+'</b></p>';
+x.o.forEach(function(t,k){var u=d.createElement('button');u.textContent=t;u.onclick=function(){if(b.done)return;b.done=1;u.className=k===x.a?'ok':'bad';if(k!==x.a)b.children[x.a+1].className='ok';var f=d.createElement('p');f.className='fb';f.textContent=(k===x.a?'सही! ':'सही जवाब हरे रंग में। ')+x.e;b.appendChild(f)};b.appendChild(u)});w.appendChild(b)});return w}
+var pages=order.map(function(id){return d.getElementById(id)}),titles=[];
+['s0','s13'].forEach(function(id){d.getElementById(id).remove()});d.documentElement.classList.add('js');
+pages.forEach(function(p,i){var h=p.querySelector('h2');h.textContent=(i+1)+'. '+h.textContent.replace(/^\d+\.\s*/,'');titles.push(h.textContent)});
+pages.forEach(function(p,i){
+ if(QZ[order[i]])p.appendChild(mkq(QZ[order[i]]));var b=d.createElement('div');b.className='pgn';b.textContent='पेज '+(i+1)+' / '+pages.length;p.appendChild(b);
+ var n=d.createElement('div');n.className='pg';
+ n.innerHTML=(i>0?'<button data-g="'+order[i-1]+'">← पिछला</button>':'<span></span>')+(i<pages.length-1?'<button data-g="'+order[i+1]+'">अगला: '+titles[i+1].replace(/^\d+\.\s*/,'')+' →</button>':'<span></span>');
+ p.appendChild(n);var w=d.createElement('div');w.className='fit';Array.prototype.slice.call(p.childNodes).forEach(function(c){if(c!==b)w.appendChild(c)});p.insertBefore(w,b)});
+var nav=d.querySelector('nav');
+nav.innerHTML='<b>पूरी series (क्रम से):</b><ol>'+order.map(function(id,i){return '<li><a href="#'+id+'">'+titles[i].replace(/^\d+\.\s*/,'')+'</a></li>'}).join('')+'</ol>';
+Object.keys(EZ).forEach(function(k){var e=d.getElementById(k).querySelector('.easy');if(e)e.innerHTML='<b>संक्षेप में:</b> '+EZ[k]});d.querySelector('.lead').remove();nav.remove();var hd=d.querySelector('header'),f0=pages[0].querySelector('.fit');f0.insertBefore(hd,f0.firstChild);var ft=d.createElement('div');ft.id='foot';ft.innerHTML='<span id="lab"></span><div id="bar"><i></i></div>';d.body.appendChild(ft);var bar=d.querySelector('#bar i'),lab=d.getElementById('lab');
+d.addEventListener('click',function(e){var g=e.target.getAttribute&&e.target.getAttribute('data-g');if(g){location.hash='#'+g}});
+function show(){var i=order.indexOf(location.hash.slice(1));if(i<0)i=0;
+ pages.forEach(function(p,j){p.classList.toggle('on',j===i)});
+ d.querySelector('#bar i').style.width=((i+1)/pages.length*100)+'%';
+ ['nav b','nav ol'].forEach(function(s){d.querySelector(s).style.display=i===0?'':'none'});window.scrollTo(0,0)}
+function cur(){var y=innerHeight*0.4,k=0;pages.forEach(function(p,j){if(p.getBoundingClientRect().top<=y)k=j});return k}
+function upd(){var k=cur();bar.style.width=((k+1)/pages.length*100)+'%';lab.textContent='पेज '+(k+1)+' / '+pages.length}
+function fit(){var px=96/25.4,av=267*px;pages.forEach(function(p){var f=p.querySelector('.fit'),z=1;for(var k=0;k<8;k++){f.style.width=(186/z)+'mm';f.style.zoom='1';var D=f.offsetHeight*z;if(D<=av)break;z=z*av/D*0.98}f.style.width='';f.style.zoom='';f.style.setProperty('--z',z)})}
+addEventListener('scroll',upd,{passive:true});upd();fit();if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);
+})();
+</script>
+</body>
+</html>
