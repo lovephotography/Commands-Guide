@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MS-DOS, Windows CMD और Linux commands का page-wise हिंदी guide.">
+<title>MS-DOS, Windows CMD और Linux Commands | Page-wise Guide</title>
+<style>
+:root{--ink:#182230;--muted:#526174;--line:#dce3ec;--navy:#172554;--blue:#344fc1;--soft:#eef2ff;--red:#b42318;--redbg:#fff1f0;--green:#067647;--greenbg:#ecfdf3}
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#e9edf3;color:var(--ink);font-family:"Noto Sans Devanagari","Nirmala UI",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+.book{max-width:900px;margin:auto}
+.page{background:#fff;width:100%;min-height:270mm;margin:0 auto 24px;padding:17mm 16mm 16mm;position:relative;box-shadow:0 5px 22px rgba(16,24,40,.09);border-radius:5px;display:flex;flex-direction:column}
+.page-content{flex:1}
+.page-head{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:16px;color:var(--muted);font-size:9pt}
+.page-head strong{color:var(--navy);font-size:9pt}
+.page-foot{border-top:1px solid var(--line);padding-top:7px;margin-top:14px;display:flex;justify-content:space-between;color:#697586;font-size:8pt}
+h1{font-size:25pt;line-height:1.25;color:#101828;margin:14px 0 12px}
+h2{font-size:16pt;line-height:1.3;color:var(--navy);margin:0 0 12px;padding-bottom:7px;border-bottom:2px solid var(--line)}
+h3{font-size:11.5pt;color:#24324a;margin:14px 0 6px}
+p{font-size:9.5pt;margin:0 0 9px}
+ul,ol{padding-left:21px;margin:6px 0 12px}
+li{font-size:9.2pt;margin-bottom:5px}
+.subtitle{font-size:12pt;color:var(--muted);margin-bottom:20px}
+.eyebrow{display:inline-block;background:var(--soft);color:var(--blue);font-weight:700;font-size:8pt;padding:5px 9px;border-radius:20px}
+.callout,.warning,.good{padding:10px 12px;border-radius:7px;margin:10px 0;font-size:9pt}
+.callout{background:var(--soft);border-left:4px solid var(--blue)}
+.warning{background:var(--redbg);border-left:4px solid var(--red)}
+.good{background:var(--greenbg);border-left:4px solid var(--green)}
+code{font-family:Consolas,ui-monospace,monospace;background:#f1f3f7;color:#a11b45;padding:1px 4px;border-radius:4px;font-size:.9em;overflow-wrap:anywhere}
+pre{background:#111827;color:#f8fafc;padding:10px 12px;border-radius:7px;overflow-wrap:anywhere;white-space:pre-wrap;font:9pt/1.45 Consolas,monospace;margin:7px 0 11px}
+pre code{background:none;color:inherit;padding:0}
+.table-wrap{overflow:visible;margin:8px 0 12px}
+table{width:100%;border-collapse:collapse;font-size:8.1pt;table-layout:fixed}
+th,td{padding:7px 7px;text-align:left;vertical-align:top;border:1px solid var(--line);overflow-wrap:anywhere}
+thead{background:var(--navy);color:white}
+tbody tr:nth-child(even){background:#f7f9fc}
+th:nth-child(1){width:20%}th:nth-child(2){width:21%}th:nth-child(3){width:21%}th:nth-child(4){width:38%}
+.small{font-size:8pt;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{border:1px solid var(--line);border-radius:7px;padding:10px}
+.card h3{margin-top:0}
+.toc{border:1px solid var(--line);background:#f8fafc;padding:13px 16px;border-radius:8px;margin:18px 0}
+.toc ol{columns:2;margin-bottom:0}
+a{color:#2447b8;overflow-wrap:anywhere}
+@media(max-width:700px){
+ body{padding:8px}.page{min-height:0;padding:22px 17px;margin-bottom:12px}
+ h1{font-size:22pt}.grid{grid-template-columns:1fr}
+ table{font-size:7.5pt}th,td{padding:5px 4px}
+}
+@page{size:A4 portrait;margin:0}
+@media print{
+ body{padding:0;background:#fff}
+ .book{max-width:none}
+ .page{width:210mm;height:297mm;min-height:297mm;margin:0;padding:15mm 15mm 13mm;box-shadow:none;border-radius:0;break-after:page;page-break-after:always;overflow:hidden}
+ .page:last-child{break-after:auto;page-break-after:auto}
+ a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<main class="book">
+
+<section class="page">
+ <div class="page-content">
+  <div class="page-head"><strong>COMPUTER COMMANDS GUIDE</strong><span>परिचय</span></div>
+  <span class="eyebrow">BEGINNER-FRIENDLY • हिंदी GUIDE</span>
+  <h1>MS-DOS, Windows CMD और Linux Commands</h1>
+  <p class="subtitle">आसान भाषा में Command Line, जरूरी commands, practical examples और सुरक्षित अभ्यास की page-wise guide.</p>
+  <div class="callout"><strong>इस guide में तीन नाम अलग-अलग समझें:</strong> MS-DOS एक पुराना operating system है, Windows CMD आधुनिक Windows का command interpreter है और Linux एक operating-system family है जिसमें अलग-अलग shells से commands चलाई जाती हैं।</div>
+  <h2 style="margin-top:22px">विषय सूची</h2>
+  <div class="toc"><ol>
+   <li>Command Line क्या है?</li><li>MS-DOS, CMD और Linux में अंतर</li>
+   <li>Path और जरूरी symbols</li><li>Commands: Navigation और Files</li>
+   <li>Commands: Search और System</li><li>Practical examples</li>
+   <li>Pipes और Redirection</li><li>सुरक्षा और आम गलतियाँ</li><li>शब्दावली और references</li>
+  </ol></div>
+  <h2>1. Command Line क्या होता है?</h2>
+  <p><strong>GUI (Graphical User Interface)</strong> में हम icons, windows, menus और mouse/touch से computer चलाते हैं। <strong>CLI (Command-Line Interface)</strong> में text commands लिखकर computer से काम करवाते हैं, जैसे folder देखना, file copy करना या program चलाना।</p>
+  <div class="grid">
+   <div class="card"><h3>Terminal / Console</h3><p>वह application या interface जिसमें command-line session दिखाई देता है और user input देता है।</p></div>
+   <div class="card"><h3>Shell / Interpreter</h3><p>वह program जो command पढ़ता है और संबंधित operation या program चलाता है।</p></div>
+  </div>
+  <p>Linux में Bash एक लोकप्रिय shell है, लेकिन Zsh, Fish और अन्य shells भी इस्तेमाल होते हैं। Windows CMD का interpreter <code>cmd.exe</code> है; PowerShell एक अलग shell है।</p>
+ </div>
+ <div class="page-foot"><span>MS-DOS • Windows CMD • Linux</span><span>Page 1 of 6</span></div>
+</section>
+
+<section class="page">
+ <div class="page-content">
+  <div class="page-head"><strong>SECTION 2</strong><span>बुनियादी अंतर</span></div>
+  <h2>2. MS-DOS, Windows CMD और Linux में अंतर</h2>
+  <h3>MS-DOS और Windows CMD एक नहीं हैं</h3>
+  <p><strong>MS-DOS</strong> एक पुराना disk operating system था। आधुनिक Windows का <strong>Command Prompt</strong> <code>cmd.exe</code> नाम का command interpreter है। CMD में कई commands पुराने DOS जैसी हैं, लेकिन CMD को MS-DOS का modern version कहना सही नहीं है।</p>
+  <div class="callout"><strong>तुलना का आधार:</strong> आगे की command tables मुख्य रूप से आधुनिक Windows CMD और सामान्य Linux shell के बीच हैं। जहाँ कोई utility केवल आधुनिक Windows में उपलब्ध है, वहाँ उसे बताया गया है।</div>
+  <div class="table-wrap"><table>
+   <thead><tr><th>विषय</th><th>Windows CMD</th><th>Linux Shell</th></tr></thead>
+   <tbody>
+    <tr><td><strong>Interpreter</strong></td><td><code>cmd.exe</code></td><td>Bash, Zsh आदि</td></tr>
+    <tr><td><strong>Path separator</strong></td><td>आमतौर पर <code>\</code><br><code>C:\Users\Name</code></td><td><code>/</code><br><code>/home/name</code></td></tr>
+    <tr><td><strong>Drive व्यवस्था</strong></td><td>अलग drive letters, जैसे <code>C:</code>, <code>D:</code></td><td>एक directory tree जिसका root <code>/</code> है; अन्य filesystems इसमें mount होते हैं</td></tr>
+    <tr><td><strong>Case sensitivity</strong></td><td>आमतौर पर paths case-insensitive; कुछ directories case-sensitive हो सकती हैं</td><td>आमतौर पर case-sensitive; <code>File</code> और <code>file</code> अलग हो सकते हैं</td></tr>
+    <tr><td><strong>Options</strong></td><td>अक्सर slash: <code>dir /w</code></td><td>अक्सर dash: <code>ls -l</code>, <code>--help</code></td></tr>
+    <tr><td><strong>Hidden entries</strong></td><td>Hidden attribute; <code>dir /a</code></td><td>Dot से शुरू नाम; <code>ls -a</code></td></tr>
+    <tr><td><strong>Delete</strong></td><td><code>del</code> आमतौर पर Recycle Bin bypass करता है</td><td><code>rm</code> आमतौर पर Trash bypass करता है</td></tr>
+   </tbody>
+  </table></div>
+  <div class="warning"><strong>अपवाद याद रखें:</strong> Windows में कुछ directories के लिए case sensitivity enable की जा सकती है। इसलिए “Windows हमेशा case-insensitive है” कहना सही नहीं।</div>
+ </div>
+ <div class="page-foot"><span>बुनियादी अवधारणाएँ</span><span>Page 2 of 6</span></div>
+</section>
+
+<section class="page">
+ <div class="page-content">
+  <div class="page-head"><strong>SECTION 3</strong><span>Paths और navigation</span></div>
+  <h2>3. Path और जरूरी symbols</h2>
+  <p><strong>Path</strong> किसी file या folder का पता होता है।</p>
+  <ul>
+   <li><strong>Absolute path:</strong> पूरा पता, जैसे Windows <code>C:\Users\Aman\Documents</code> या Linux <code>/home/aman/Documents</code>।</li>
+   <li><strong>Relative path:</strong> वर्तमान working directory के आधार पर पता, जैसे <code>cd notes</code> या <code>cd ..</code>।</li>
+  </ul>
+  <div class="table-wrap"><table>
+   <thead><tr><th>Symbol</th><th>अर्थ</th><th>उदाहरण</th></tr></thead>
+   <tbody>
+    <tr><td><code>.</code></td><td>वर्तमान directory</td><td>CMD <code>.\file.txt</code>; Linux <code>./file.txt</code></td></tr>
+    <tr><td><code>..</code></td><td>Parent directory, एक स्तर ऊपर</td><td><code>cd ..</code></td></tr>
+    <tr><td><code>~</code></td><td>Linux shell में सामान्यतः user की home directory</td><td><code>cd ~</code></td></tr>
+    <tr><td><code>/</code></td><td>Linux root directory और path separator</td><td><code>/home/aman</code></td></tr>
+    <tr><td><code>C:</code></td><td>Windows drive letter</td><td><code>C:\Windows</code></td></tr>
+   </tbody>
+  </table></div>
+  <p><strong>महत्वपूर्ण:</strong> <code>~</code> home directory बताता है, यह नहीं कि Terminal हमेशा वहीं खुलेगा। Startup directory settings पर निर्भर करती है।</p>
+  <p>Windows CMD में drive और directory दोनों बदलने के लिए <code>cd /d C:\Folder</code> इस्तेमाल कर सकते हैं।</p>
+
+  <h2 style="margin-top:26px">4. Commands: Navigation और Files</h2>
+  <div class="table-wrap"><table>
+   <thead><tr><th>काम</th><th>Windows CMD</th><th>Linux</th><th>Note</th></tr></thead>
+   <tbody>
+    <tr><td><strong>List देखना</strong></td><td><code>dir</code><br><code>dir /a</code></td><td><code>ls</code><br><code>ls -la</code></td><td>Linux <code>-a</code> hidden dotfiles और <code>-l</code> details दिखाता है।</td></tr>
+    <tr><td><strong>Directory बदलना</strong></td><td><code>cd folder</code></td><td><code>cd folder</code></td><td>ऊपर जाने के लिए <code>cd ..</code>।</td></tr>
+    <tr><td><strong>Current path</strong></td><td><code>cd</code></td><td><code>pwd</code></td><td>CMD में बिना argument <code>cd</code> current drive directory दिखाता है।</td></tr>
+    <tr><td><strong>नया folder</strong></td><td><code>mkdir notes</code><br><code>md notes</code></td><td><code>mkdir notes</code><br><code>mkdir -p a/b</code></td><td>Linux <code>-p</code> parent directories भी बना सकता है।</td></tr>
+    <tr><td><strong>खाली folder हटाना</strong></td><td><code>rmdir notes</code></td><td><code>rmdir notes</code></td><td>खाली directory के लिए।</td></tr>
+    <tr><td><strong>भरा folder हटाना</strong></td><td><code>rmdir /s notes</code></td><td><code>rm -r notes</code></td><td>अंदर की सामग्री भी हट सकती है।</td></tr>
+    <tr><td><strong>File copy</strong></td><td><code>copy a.txt b.txt</code></td><td><code>cp a.txt b.txt</code></td><td>Files copy करने के लिए।</td></tr>
+    <tr><td><strong>Folder copy</strong></td><td><code>robocopy src dst /E</code></td><td><code>cp -r src dst</code></td><td><code>robocopy</code> आधुनिक Windows utility है, मूल MS-DOS command नहीं।</td></tr>
+    <tr><td><strong>Move / Rename</strong></td><td><code>move a.txt folder\</code><br><code>ren old new</code></td><td><code>mv a.txt folder/</code><br><code>mv old new</code></td><td>Linux में <code>mv</code> दोनों काम करता है।</td></tr>
+    <tr><td><strong>File delete</strong></td><td><code>del file.txt</code></td><td><code>rm file.txt</code></td><td>आमतौर पर Trash/Recycle Bin में नहीं जाती।</td></tr>
+    <tr><td><strong>File content</strong></td><td><code>type file.txt</code></td><td><code>cat file.txt</code></td><td>बड़ी file के लिए Linux <code>less</code>; CMD <code>more</code>।</td></tr>
+    <tr><td><strong>Screen clear</strong></td><td><code>cls</code></td><td><code>clear</code></td><td>कई Linux terminals में <code>Ctrl + L</code>।</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+ <div class="page-foot"><span>Paths और file management</span><span>Page 3 of 6</span></div>
+</section>
+
+<section class="page">
+ <div class="page-content">
+  <div class="page-head"><strong>SECTION 4</strong><span>Search और system commands</span></div>
+  <h2>5. Commands: Search, Network और System</h2>
+  <div class="table-wrap"><table>
+   <thead><tr><th>काम</th><th>Windows CMD</th><th>Linux</th><th>Note</th></tr></thead>
+   <tbody>
+    <tr><td><strong>File में text खोजना</strong></td><td><code>find "text" file</code><br><code>findstr "text" file</code></td><td><code>grep "text" file</code></td><td>CMD का <code>find</code> text खोजता है; Linux का <code>find</code> files/directories खोजता है।</td></tr>
+    <tr><td><strong>Case ignore search</strong></td><td><code>findstr /i "text" file</code></td><td><code>grep -i "text" file</code></td><td>Uppercase/lowercase का अंतर अनदेखा होता है।</td></tr>
+    <tr><td><strong>Directory tree</strong></td><td><code>tree /f</code></td><td><code>tree</code></td><td>कुछ Linux systems में <code>tree</code> install करना पड़ता है।</td></tr>
+    <tr><td><strong>Files compare</strong></td><td><code>fc file1 file2</code></td><td><code>diff file1 file2</code></td><td>दो files का अंतर दिखाते हैं।</td></tr>
+    <tr><td><strong>Help</strong></td><td><code>help</code><br><code>command /?</code></td><td><code>man command</code><br><code>command --help</code></td><td>Man page से बाहर निकलने के लिए <code>q</code>।</td></tr>
+    <tr><td><strong>Current user</strong></td><td><code>whoami</code></td><td><code>whoami</code></td><td>वर्तमान user account दिखाता है।</td></tr>
+    <tr><td><strong>OS / kernel info</strong></td><td><code>ver</code><br><code>systeminfo</code></td><td><code>uname -a</code></td><td>इनका output समान नहीं; <code>uname</code> kernel/system info देता है।</td></tr>
+    <tr><td><strong>IP information</strong></td><td><code>ipconfig /all</code></td><td><code>ip addr</code><br><code>ip -br addr</code></td><td><code>ifconfig</code> कुछ systems में पुराना या अलग से install होने वाला tool है।</td></tr>
+    <tr><td><strong>Connectivity test</strong></td><td><code>ping example.com</code></td><td><code>ping example.com</code></td><td>Linux ping आमतौर पर लगातार चलता है; CMD में सीमित requests। CMD continuous: <code>ping -t example.com</code>।</td></tr>
+    <tr><td><strong>Processes list</strong></td><td><code>tasklist</code></td><td><code>ps aux</code><br><code>top</code></td><td><code>top</code> live view देता है; <code>ps aux</code> snapshot।</td></tr>
+    <tr><td><strong>Process stop</strong></td><td><code>taskkill /PID 1234</code></td><td><code>kill 1234</code></td><td>Linux <code>kill</code> signal भेजता है; जरूरी नहीं कि force-kill हो। CMD में <code>taskkill /F</code> force option है।</td></tr>
+    <tr><td><strong>Executable path</strong></td><td><code>where python</code></td><td><code>command -v python</code></td><td>Program command कहाँ से resolve हो रही है, यह बताता है।</td></tr>
+   </tbody>
+  </table></div>
+  <div class="callout"><strong>ध्यान दें:</strong> हर Linux distribution में सभी utilities पहले से install हों, यह जरूरी नहीं। Command उपलब्ध न हो तो distribution के package manager या official documentation से जाँचें।</div>
+ </div>
+ <div class="page-foot"><span>Search, network और system</span><span>Page 4 of 6</span></div>
+</section>
+
+<section class="page">
+ <div class="page-content">
+  <div class="page-head"><strong>SECTION 5</strong><span>अभ्यास और shell features</span></div>
+  <h2>6. Practical Examples: खुद अभ्यास करें</h2>
+  <p>दोनों उदाहरणों में <code>practice</code> नाम का folder बनेगा। उसके अंदर <code>note.txt</code> file बनाकर उसका content दिखाया जाएगा।</p>
+  <h3>Linux (Bash / Termux)</h3>
+  <pre><code>mkdir practice
+cd practice
+echo "Hello Linux" > note.txt
+ls -l
+cat note.txt</code></pre>
+  <h3>Windows CMD</h3>
+  <pre><code>mkdir practice
+cd practice
+echo Hello Windows CMD > note.txt
+dir
+type note.txt</code></pre>
+  <div class="callout"><strong>नतीजा:</strong> दोनों में <code>note.txt</code> बनेगी और लिखा हुआ text दिखाई देगा। यदि <code>practice</code> folder पहले से मौजूद है, तो पहले उसकी सामग्री जाँच लें।</div>
+  <h3>File की copy बनाना</h3>
+  <p>Linux:</p><pre><code>cp note.txt note-copy.txt</code></pre>
+  <p>Windows CMD:</p><pre><code>copy note.txt note-copy.txt</code></pre>
+
+  <h2 style="margin-top:25px">7. Pipes और Redirection</h2>
+  <p>Redirection command के output या error को file में भेजता है। Pipe एक command का output दूसरी command को input देता है।</p>
+  <div class="table-wrap"><table>
+   <thead><tr><th>Symbol</th><th>काम</th><th>उदाहरण</th></tr></thead>
+   <tbody>
+    <tr><td><code>&gt;</code></td><td>Output file में लिखता है; file मौजूद हो तो सामान्यतः overwrite करता है</td><td><code>ls &gt; list.txt</code></td></tr>
+    <tr><td><code>&gt;&gt;</code></td><td>Output file के अंत में जोड़ता है</td><td><code>echo "Line 2" &gt;&gt; note.txt</code></td></tr>
+    <tr><td><code>|</code></td><td>पहली command का output दूसरी को देता है</td><td><code>ps aux | grep firefox</code></td></tr>
+    <tr><td><code>2&gt;</code></td><td>Standard error को file में भेजता है</td><td><code>command 2&gt; error.txt</code></td></tr>
+   </tbody>
+  </table></div>
+  <p>Linux में नाम में <code>.txt</code> वाले entries filter करने का उदाहरण:</p>
+  <pre><code>ls -l | grep '\.txt'</code></pre>
+  <p class="small">यहाँ <code>grep</code> pattern इस्तेमाल करता है। Dot को backslash से escape किया गया है ताकि वह literal dot से match करे।</p>
+ </div>
+ <div class="page-foot"><span>Practical work और shell features</span><span>Page 5 of 6</span></div>
+</section>
+
+<section class="page">
+ <div class="page-content">
+  <div class="page-head"><strong>SECTION 6</strong><span>सुरक्षा और संदर्भ</span></div>
+  <h2>8. सुरक्षा और आम गलतियाँ</h2>
+  <div class="warning"><strong>खास चेतावनी:</strong> <code>rm -rf</code>, <code>rm -r</code>, <code>del /s</code> और <code>rmdir /s</code> जैसी commands बहुत सारी files या folders हटा सकती हैं। गलत path या wildcard से जरूरी data खो सकता है। इन्हें महत्वपूर्ण directory में test न करें।</div>
+  <ul>
+   <li><strong>Path दोबारा जाँचें:</strong> Delete या overwrite से पहले current directory और target verify करें।</li>
+   <li><strong>Space का ध्यान रखें:</strong> Linux में <code>cd ..</code> सही तरीका है; <code>cd..</code> सामान्य Bash command नहीं है।</li>
+   <li><strong>Spaces वाले नाम:</strong> Quotes लगाएँ, जैसे <code>cd "my notes"</code>।</li>
+   <li><strong>Tab completion:</strong> कई shells और CMD में शुरुआती अक्षर लिखकर Tab दबाने से नाम पूरा करने में मदद मिलती है। व्यवहार environment पर निर्भर है।</li>
+   <li><strong>Command रोकना:</strong> कई foreground commands को <code>Ctrl + C</code> से interrupt किया जा सकता है।</li>
+   <li><strong>Admin / root:</strong> Elevated privileges केवल जरूरत होने पर लें। अनजान commands को Administrator या <code>sudo</code> से न चलाएँ।</li>
+   <li><strong>Trash / Recycle Bin:</strong> Command-line delete आमतौर पर graphical Trash/Recycle Bin को bypass करता है।</li>
+  </ul>
+
+  <h2 style="margin-top:22px">9. छोटी शब्दावली</h2>
+  <div class="table-wrap"><table>
+   <thead><tr><th>Term</th><th>आसान अर्थ</th></tr></thead>
+   <tbody>
+    <tr><td><strong>Directory</strong></td><td>Folder; files और दूसरे folders रखने की जगह।</td></tr>
+    <tr><td><strong>Working directory</strong></td><td>वह directory जिसमें command-line session काम कर रहा है।</td></tr>
+    <tr><td><strong>Argument</strong></td><td>Command को दिया गया input, जैसे <code>file.txt</code>।</td></tr>
+    <tr><td><strong>Option / Flag</strong></td><td>Command का व्यवहार बदलने वाला विकल्प, जैसे <code>-a</code> या <code>/all</code>।</td></tr>
+    <tr><td><strong>PID</strong></td><td>चल रहे process की पहचान संख्या।</td></tr>
+    <tr><td><strong>Standard output</strong></td><td>Command का सामान्य output stream।</td></tr>
+    <tr><td><strong>Standard error</strong></td><td>Error और diagnostic messages के लिए अलग output stream।</td></tr>
+   </tbody>
+  </table></div>
+
+  <h2 style="margin-top:22px">10. आधिकारिक संदर्भ</h2>
+  <ul>
+   <li><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands" target="_blank" rel="noopener">Microsoft Learn: Windows Commands</a></li>
+   <li><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cmd" target="_blank" rel="noopener">Microsoft Learn: cmd</a></li>
+   <li><a href="https://learn.microsoft.com/en-us/windows/wsl/case-sensitivity" target="_blank" rel="noopener">Microsoft Learn: Case sensitivity</a></li>
+   <li><a href="https://www.gnu.org/software/bash/manual/" target="_blank" rel="noopener">GNU Bash Reference Manual</a></li>
+   <li><a href="https://www.gnu.org/software/coreutils/manual/" target="_blank" rel="noopener">GNU Coreutils Manual</a></li>
+   <li><a href="https://man7.org/linux/man-pages/" target="_blank" rel="noopener">Linux man-pages project</a></li>
+  </ul>
+  <div class="good"><strong>अंतिम सुझाव:</strong> पहले navigation, listing, folder creation और file copy जैसी basic commands का अभ्यास करें। Delete, recursive operations और administrator/root privileges वाली commands को समझे बिना न चलाएँ।</div>
+  <p class="small">यह शुरुआती अध्ययन के लिए तैयार की गई तुलना है, हर command के सभी advanced options की पूरी reference नहीं। किसी खास system पर command का व्यवहार जानने के लिए उसकी local help और official manual देखें।</p>
+ </div>
+ <div class="page-foot"><span>अध्ययन guide • हिंदी</span><span>Page 6 of 6</span></div>
+</section>
+
+</main>
+</body>
+</html>
